@@ -1,0 +1,15 @@
+{
+  "short_name": "Raiz Brasileira",
+  "name": "Raiz Brasileira - Luxury Menu",
+  "icons": [
+    {
+      "src": "https://i.ibb.co/Xfy5dfPD/patitour-2026-03-23-T163250-313.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#28683e",
+  "background_color": "#000000"
+}

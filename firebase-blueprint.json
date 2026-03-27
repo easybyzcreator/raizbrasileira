@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Product category",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["name", "order"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Menu item",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "categoryId": { "type": "string" },
+        "available": { "type": "boolean" },
+        "image": { "type": "string" },
+        "ingredients": { "type": "string" },
+        "addons": {
+          "type": "array",
+          "items": { "$ref": "Addon" }
+        }
+      },
+      "required": ["name", "price", "categoryId", "available"]
+    },
+    "Addon": {
+      "title": "Addon",
+      "description": "Global side or extra",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "price": { "type": "number" }
+      },
+      "required": ["name", "price"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date-time" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerAddress": { "type": "string" },
+        "customerZip": { "type": "string" },
+        "customerCity": { "type": "string" },
+        "total": { "type": "number" },
+        "items": { "type": "array" }
+      },
+      "required": ["date", "customerName", "customerPhone", "total", "items"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global app settings",
+      "type": "object",
+      "properties": {
+        "whatsapp": { "type": "string" },
+        "slug": { "type": "string" },
+        "isOpen": { "type": "boolean" },
+        "adminPassword": { "type": "string" }
+      },
+      "required": ["whatsapp", "slug", "isOpen", "adminPassword"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": "Category",
+      "description": "Menu categories"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Menu products"
+    },
+    "/addons/{addonId}": {
+      "schema": "Addon",
+      "description": "Global addons"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Customer orders"
+    },
+    "/settings/main": {
+      "schema": "StoreSettings",
+      "description": "App settings"
+    }
+  }
+}

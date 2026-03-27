@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: categories
+    // Fields: name (string), order (number)
+    //
+    // Collection: products
+    // Fields: name (string), description (string), price (number), categoryId (string), available (boolean), image (string), ingredients (string), addons (array)
+    //
+    // Collection: addons
+    // Fields: name (string), price (number)
+    //
+    // Collection: orders
+    // Fields: date (string), customerName (string), customerPhone (string), customerAddress (string), customerZip (string), customerCity (string), total (number), items (array)
+    //
+    // Collection: settings
+    // Fields: whatsapp (string), slug (string), isOpen (boolean), adminPassword (string)
+    //
+    // ===============================================================
+
+    // Allow all for now to ensure the app works, as Firebase Auth is not yet implemented.
+    // TODO: Implement Firebase Auth and restrict access.
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
